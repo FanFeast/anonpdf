@@ -128,10 +128,12 @@ zusammenführen, Formulare ausfüllen, Text, Abdeckung, Schwärzen, Markierung,
 Zeichnung, Wasserzeichen, Seitenzahlen, Kopf- und Fußzeilen mit Bates-Nummern,
 Lesezeichen, Kommentare entfernen oder einbrennen, leere Seiten finden, Scans
 begradigen, Graustufen, Seiten duplizieren und Leerseiten einfügen.
+Dazu Formularfelder anlegen (Textfeld, langes Textfeld, Kontrollkästchen), Seitenbeschriftungen (i, ii, iii, dann 1, 2, 3), Titel, Autor und Anhänge. Die Schritte lassen sich als Rezept speichern und auf beliebig viele Dateien anwenden.
 
 **Ganze Dateien:** zusammenführen, zwei Fassungen vergleichen (entfernte Wörter rot, neue grün), teilen, Seiten entnehmen, verkleinern, PDF zu
 JPG/PNG, Bilder zu PDF, Text entnehmen, mit AES-256 schützen oder ein Passwort
 entfernen, und signieren.
+Außerdem: PDFs seitenweise mischen (für beidseitige Scans), Text in Scans erkennen (OCR, auf dem Gerät, mit Sprachpaketen, die du selbst hinzufügst), Text als Markdown oder JSON und Tabellen als CSV entnehmen, Bilder und Anhänge herausholen, TIFF-, WebP- und JPEG-2000-Bilder sowie Text- und Markdown-Dateien zu PDF, Drucklayout (mehrere Seiten pro Blatt, Broschüre, Poster) und beschädigte PDFs reparieren.
 
 **Beim Speichern:** auf Wunsch die versteckten Informationen des PDFs entfernen
 (Autor, erstellende App, Daten, XMP-Metadaten, angehängte Dateien, Skripte und
@@ -144,7 +146,7 @@ Portugiesisch, Russisch und vereinfachtes Chinesisch, je nach Gerätesprache.
 
 - **Umwandlung in Word, Excel oder PowerPoint.** Richtig gemacht braucht das eine
   komplette Office-Engine.
-- **OCR.** Text aus Scans zu lesen braucht ein großes Modell oder einen Server.
+- **Mitgelieferte OCR-Sprachen.** Jede Sprache ist ein Modell von mehreren MB; du fügst die benötigten selbst hinzu. OCR braucht ein 64-Bit-Gerät.
 - **Synchronisierung, Konten, Freigabelinks.** Der Sinn ist, dass nichts das Gerät verlässt.
 - **XFA-Formulare**, ein Format, das nur Adobes Apps ausfüllen.
 - **Kryptografische digitale Signaturen.** „PDF signieren“ setzt ein Bild deiner

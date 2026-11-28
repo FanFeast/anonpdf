@@ -142,7 +142,8 @@ Every tool is in one place, on swipeable pages, in a drawer you can fold away to
 • Highlight a passage, or draw on the page freehand
 • Add a text watermark — diagonal, centred, tiled, top or bottom
 • Add page numbers, with your own format, and skip a cover page
-• Undo and redo the whole history
+• Fill in forms, or draw new text boxes and checkboxes onto a page
+• Undo and redo the whole history, and save the steps as a recipe to run on other files
 
 The preview is not an approximation. It is produced by the same code that writes the file, so what you see is what you get. Nothing is written until you save, and your original file is never modified.
 
@@ -165,7 +166,10 @@ WHOLE-FILE JOBS
 • Compress, with a choice between keeping text selectable or getting the smallest possible file — the app tells you which trade-off you are making
 • Export pages as JPG or PNG at the resolution you choose
 • Turn photos and scans into a PDF, with A4, Letter or fit-to-image pages
-• Extract the text into a plain .txt file
+• Extract the text as plain text, Markdown or JSON, or each table as a CSV file
+• Recognise the text in scanned pages (OCR), on your device, with the languages you add
+• Print several pages to a sheet, a booklet, or a poster
+• Repair a damaged PDF that other apps refuse to open
 • Protect a PDF with an AES-256 password, or remove one you know
 • Draw your signature and place it on a page
 
@@ -173,7 +177,7 @@ ABOUT THE ONE PERMISSION
 AnonPDF asks for All files access so it can list the PDFs on your device instead of making you find each one in the system picker. It reads document files and nothing else. It is optional — decline it and every feature still works through the picker. Because the app has no internet permission, files it reads cannot go anywhere regardless.
 
 WHAT IT STORES
-A list of recently opened file names, temporary working copies of the file you are editing, and your display preferences. All of it stays in the app's own private storage, all of it is excluded from cloud backup, and you can clear any of it from Settings. There are no identifiers of any kind.
+A list of recently opened file names, temporary working copies of the file you are editing, your display preferences, and any recipes and OCR languages you add. All of it stays in the app's own private storage, all of it is excluded from cloud backup, and you can clear any of it from Settings. There are no identifiers of any kind.
 
 EVERY FEATURE IS INCLUDED
 There is no paid tier, no unlock, and nothing held back. If it is in the list above, it works.
@@ -183,7 +187,7 @@ The complete source code is public, so the privacy claims above can be checked r
 https://github.com/FanFeast/anonpdf
 
 WHAT IT DOES NOT DO
-Being straight about the edges: there is no Word, Excel or PowerPoint conversion, and no OCR for reading text out of scanned pages. Both need either a very large bundled engine or a server, and this app is built around having neither. A PDF's existing text cannot be retyped in place — that needs the document's own embedded fonts and would reflow the layout — so changing it means covering it with a white-out block and adding your own text on top, which the editor does in two taps. The white-out removes what it covers for real: that page is flattened into an image, so its old text can no longer be selected or copied. "Sign PDF" places a picture of your signature on the page — it is ink on paper, not a cryptographic certificate.
+Being straight about the edges: there is no Word, Excel or PowerPoint conversion: it needs either a very large bundled engine or a server, and this app is built around having neither. OCR languages are not bundled — you add the ones you need — and OCR needs a 64-bit phone. A PDF's existing text cannot be retyped in place — that needs the document's own embedded fonts and would reflow the layout — so changing it means covering it with a white-out block and adding your own text on top, which the editor does in two taps. The white-out removes what it covers for real: that page is flattened into an image, so its old text can no longer be selected or copied. "Sign PDF" places a picture of your signature on the page — it is ink on paper, not a cryptographic certificate.
 
 Requires Android 12 or newer.
 ```

@@ -124,9 +124,11 @@ corretivo, tarja, destaque, desenho, marca-d'água, números de página, cabeça
 e rodapés com números Bates, marcadores, remover ou fixar comentários, achar
 páginas em branco, endireitar digitalizações, tons de cinza, duplicar páginas e
 adicionar páginas em branco.
+Também: criar campos de formulário (texto, texto longo, caixa de seleção), rótulos de página (i, ii, iii e depois 1, 2, 3), título, autor e anexos. Os passos podem ser salvos como receita e aplicados a quantos arquivos quiser.
 
 **Arquivos inteiros:** juntar, comparar duas versões (palavras removidas em vermelho, novas em verde), dividir, extrair páginas, comprimir, PDF em JPG/PNG,
 imagens em PDF, extrair texto, proteger com AES-256 ou remover uma senha, e assinar.
+Também: intercalar PDFs página a página (para digitalizações frente e verso), reconhecer texto em digitalizações (OCR, no aparelho, com pacotes de idioma que você adiciona), extrair o texto como Markdown ou JSON e tabelas como CSV, tirar imagens e anexos, TIFF, WebP, JPEG 2000, texto e Markdown para PDF, layout de impressão (várias páginas por folha, livreto, pôster) e reparar PDFs danificados.
 
 **Ao salvar:** se quiser, remova as informações ocultas do PDF (autor, app que o
 criou, datas, metadados XMP, arquivos anexados, scripts e nomes nos comentários).
@@ -138,7 +140,7 @@ chinês simplificado, conforme o idioma do dispositivo.
 
 - **Conversão para Word, Excel ou PowerPoint.** Fazer direito exige um motor de
   escritório completo.
-- **OCR.** Ler texto de digitalizações exige um modelo grande ou um servidor.
+- **Idiomas de OCR embutidos.** Cada idioma é um modelo de vários MB; você adiciona os que precisar. O OCR exige um aparelho de 64 bits.
 - **Sincronização, contas, links de compartilhamento.** A ideia é que nada saia.
 - **Formulários XFA**, um formato que só os apps da Adobe preenchem.
 - **Assinaturas digitais criptográficas.** "Assinar PDF" coloca uma imagem da sua

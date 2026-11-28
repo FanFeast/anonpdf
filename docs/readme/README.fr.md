@@ -129,10 +129,12 @@ filigrane, numéros de page, en-têtes et pieds de page avec numéros Bates,
 signets, retirer ou incruster les commentaires, trouver les pages blanches,
 redresser des scans, niveaux de gris, dupliquer des pages et ajouter des pages
 vierges.
+Aussi : créer des champs de formulaire (texte, texte long, case à cocher), des étiquettes de page (i, ii, iii puis 1, 2, 3), le titre, l'auteur et les pièces jointes. Les étapes s'enregistrent comme une recette, à appliquer à autant de fichiers que voulu.
 
 **Fichiers entiers :** fusionner, comparer deux versions (mots retirés en rouge, ajoutés en vert), diviser, extraire des pages, compresser, PDF en
 JPG/PNG, images en PDF, extraire le texte, protéger en AES-256 ou retirer un mot de
 passe, et signer.
+Aussi : mélanger des PDF page par page (pour un scan recto verso), reconnaître le texte des scans (OCR, sur l'appareil, avec les packs de langue que vous ajoutez), extraire le texte en Markdown ou JSON et les tableaux en CSV, sortir les images et pièces jointes, TIFF, WebP, JPEG 2000, texte et Markdown en PDF, mise en page d'impression (plusieurs pages par feuille, brochure, affiche) et réparer un PDF abîmé.
 
 **À l'enregistrement :** retirer, si vous le souhaitez, les informations cachées du
 PDF (auteur, app de création, dates, métadonnées XMP, fichiers joints, scripts et
@@ -145,7 +147,7 @@ russe et chinois simplifié, selon la langue de l'appareil.
 
 - **Conversion vers Word, Excel ou PowerPoint.** La faire correctement demande un
   moteur bureautique complet.
-- **OCR.** Lire le texte de pages numérisées demande un gros modèle ou un serveur.
+- **Langues OCR incluses.** Chaque langue est un modèle de plusieurs Mo ; vous ajoutez celles dont vous avez besoin. L'OCR demande un appareil 64 bits.
 - **Synchronisation, comptes, liens de partage.** Le principe est que rien ne sort.
 - **Formulaires XFA**, un format que seules les apps d'Adobe savent remplir.
 - **Signatures numériques cryptographiques.** « Signer un PDF » pose une image de
