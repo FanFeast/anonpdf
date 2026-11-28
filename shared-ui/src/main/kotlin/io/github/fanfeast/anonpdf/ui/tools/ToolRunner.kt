@@ -11,6 +11,7 @@ import io.github.fanfeast.anonpdf.pdf.PdfConvert
 import io.github.fanfeast.anonpdf.pdf.PdfDocInfo
 import io.github.fanfeast.anonpdf.pdf.PdfEditor
 import io.github.fanfeast.anonpdf.pdf.PdfImages
+import io.github.fanfeast.anonpdf.pdf.PdfRepair
 import io.github.fanfeast.anonpdf.pdf.PdfLayout
 import io.github.fanfeast.anonpdf.pdf.PdfOcr
 import io.github.fanfeast.anonpdf.pdf.PdfOps
@@ -52,6 +53,7 @@ class ToolRunner(private val store: DocumentStore, private val ocrPacks: OcrPack
         ToolId.OCR -> runOcr(docs.single(), options, onProgress)
         ToolId.EXTRACT_FILES -> runExtractFiles(docs.single(), options, onProgress)
         ToolId.LAYOUT -> runLayout(docs.single(), options, onProgress)
+        ToolId.REPAIR -> runRepair(docs.single(), onProgress)
         ToolId.PROTECT -> runProtect(docs.single(), options, onProgress)
         ToolId.UNLOCK -> runUnlock(docs.single(), onProgress)
         ToolId.SIGN -> error(S.hasOwnScreen(spec.title))
@@ -434,6 +436,16 @@ class ToolRunner(private val store: DocumentStore, private val ocrPacks: OcrPack
             file = output,
             suggestedName = "${DocumentStore.stem(doc.name)}-protected.pdf",
             note = S.protectedNote,
+        )
+    }
+
+    private suspend fun runRepair(doc: InputDoc, onProgress: Progress): ToolResult {
+        val output = store.newOutputFile("${DocumentStore.stem(doc.name)}-repaired", "pdf")
+        val report = PdfRepair.repair(doc.requireFile(), output, doc.password, onProgress)
+        return ToolResult.One(
+            file = output,
+            suggestedName = "${DocumentStore.stem(doc.name)}-repaired.pdf",
+            note = S.repairNote(report.pages, report.fixed),
         )
     }
 

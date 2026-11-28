@@ -323,6 +323,15 @@ internal object StringsZh : Strings() {
     override val textTooLarge = "该文本文件太大，无法排版（超过 8 MB）。"
     override val onlyTextFiles = "文本转 PDF 只接受文本和 Markdown 文件。"
     override fun textToPdfNote(count: Int) = if (count == 1) "已排版为 PDF。" else "已生成 $count 个 PDF。"
+    // Repair.
+    override val repairTitle = "修复"
+    override val repairSummary = "重建损坏的 PDF，让其他应用能再次打开"
+    override val repairHint =
+        "适用于其他应用打不开、或打开后缺页的文件。AnonPDF 会尽量读取它，修正发现的问题，并以全新的索引完整写出。原文件不会改动。"
+    override fun repairNote(pages: Int, fixed: Int) =
+        "已重建 ${pages(pages)}。" + if (fixed == 0) "索引已更新，没有其他需要修正的问题。" else "另外修正了 $fixed 个问题。"
+    override val repairTooDamaged = "此文件损坏过重，无法读取。"
+    override val repairNoPages = "无法从此文件恢复任何页面。"
     override val layoutTitle = "打印版式"
     override val layoutSummary = "每张纸多页、可折叠的小册子，或跨多张纸的海报"
     override val layoutKind = "版式"

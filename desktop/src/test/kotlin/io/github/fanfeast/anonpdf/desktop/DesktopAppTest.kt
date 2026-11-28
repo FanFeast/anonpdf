@@ -535,6 +535,25 @@ class DesktopAppTest {
     }
 
     @Test
+    fun `a PDF with a broken index is rebuilt with a working one`() = runDesktopComposeUiTest(WIDTH, HEIGHT) {
+        val text = String(pdf.readBytes(), Charsets.ISO_8859_1).replace(Regex("startxref\\s+\\d+"), "startxref\n12")
+        val broken = File(scratch, "broken.pdf").apply { writeBytes(text.toByteArray(Charsets.ISO_8859_1)) }
+        val navigator = DesktopNavigator()
+        setContent { DesktopApp(navigator) }
+        runOnIdle { navigator.show(Pane.Tool(ToolId.REPAIR)) }
+        waitForIdle()
+        runOnIdle { navigator.drop(listOf(broken)) }
+        waitUntil(timeoutMillis = TIMEOUT_MS) { onAllNodes(hasText("broken.pdf", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        onNode(hasText("Repair") and isButton and isEnabled()).performScrollTo().performClick()
+        waitUntil(timeoutMillis = TIMEOUT_MS) { onAllNodes(hasText("Rebuilt 3 pages.", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        val repaired = File(scratch, "out").listFiles { file -> file.name.contains("-repaired") }!!.single()
+        val written = String(repaired.readBytes(), Charsets.ISO_8859_1)
+        val offset = Regex("startxref\\s+(\\d+)").findAll(written).last().groupValues[1].toInt()
+        assertTrue(written.startsWith("xref", offset))
+        PdfOps.load(repaired).use { assertEquals(3, it.numberOfPages) }
+    }
+
+    @Test
     fun `a dropped Markdown file is laid out as a PDF`() = runDesktopComposeUiTest(WIDTH, HEIGHT) {
         val navigator = DesktopNavigator()
         setContent { DesktopApp(navigator) }

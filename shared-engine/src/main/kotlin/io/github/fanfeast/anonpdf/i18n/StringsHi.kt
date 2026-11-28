@@ -334,6 +334,15 @@ internal object StringsHi : Strings() {
     override val textTooLarge = "यह टेक्स्ट फ़ाइल सजाने के लिए बहुत बड़ी है (8 MB से ज़्यादा)।"
     override val onlyTextFiles = "टेक्स्ट से PDF में टेक्स्ट और Markdown फ़ाइलें चलती हैं।"
     override fun textToPdfNote(count: Int) = if (count == 1) "PDF के रूप में तैयार।" else "$count PDF तैयार।"
+    // Repair.
+    override val repairTitle = "मरम्मत"
+    override val repairSummary = "ख़राब PDF को दोबारा बनाएँ ताकि दूसरे ऐप उसे खोल सकें"
+    override val repairHint =
+        "उस फ़ाइल के लिए जिसे दूसरे ऐप नहीं खोलते, या पेज ग़ायब होकर खोलते हैं। AnonPDF उसे जितना हो सके पढ़ता है, जो ग़लत मिले उसे ठीक करता है, और नई अनुक्रमणिका के साथ पूरी फ़ाइल फिर से लिखता है। मूल फ़ाइल नहीं बदलती।"
+    override fun repairNote(pages: Int, fixed: Int) =
+        "${pages(pages)} दोबारा बनाए गए। " + if (fixed == 0) "अनुक्रमणिका नई है; और कुछ ठीक करने की ज़रूरत नहीं थी।" else "$fixed और समस्याएँ ठीक की गईं।"
+    override val repairTooDamaged = "यह फ़ाइल पढ़ने के लिए बहुत ख़राब है।"
+    override val repairNoPages = "इस फ़ाइल से कोई पेज वापस नहीं मिल सका।"
     override val layoutTitle = "प्रिंट लेआउट"
     override val layoutSummary = "एक शीट पर कई पेज, मोड़ने लायक पुस्तिका, या कई शीटों पर पोस्टर"
     override val layoutKind = "लेआउट"

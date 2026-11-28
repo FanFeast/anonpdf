@@ -349,6 +349,15 @@ internal object StringsFr : Strings() {
     override val textTooLarge = "Ce fichier texte est trop gros pour être mis en page (plus de 8 Mo)."
     override val onlyTextFiles = "Texte en PDF prend des fichiers texte et Markdown."
     override fun textToPdfNote(count: Int) = if (count <= 1) "Mis en page en PDF." else "$count PDF prêts."
+    // Repair.
+    override val repairTitle = "Réparer"
+    override val repairSummary = "Reconstruire un PDF abîmé pour que les autres apps l'ouvrent"
+    override val repairHint =
+        "Pour un fichier que les autres apps refusent d'ouvrir, ou ouvrent avec des pages manquantes. AnonPDF le lit aussi loin que possible, corrige ce qu'il trouve et le réécrit en entier avec un index neuf. L'original n'est pas modifié."
+    override fun repairNote(pages: Int, fixed: Int) =
+        "Reconstruit : ${pages(pages)}. " + if (fixed == 0) "L'index est neuf ; rien d'autre à corriger." else if (fixed == 1) "1 autre problème corrigé." else "$fixed autres problèmes corrigés."
+    override val repairTooDamaged = "Ce fichier est trop abîmé pour être lu."
+    override val repairNoPages = "Aucune page n'a pu être récupérée dans ce fichier."
     override val layoutTitle = "Mise en page"
     override val layoutSummary = "Plusieurs pages par feuille, une brochure pliée ou une affiche sur plusieurs feuilles"
     override val layoutKind = "Disposition"

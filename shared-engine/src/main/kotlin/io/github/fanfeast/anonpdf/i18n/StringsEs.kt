@@ -344,6 +344,15 @@ internal object StringsEs : Strings() {
     override val textTooLarge = "Ese archivo de texto es demasiado grande para maquetarlo (más de 8 MB)."
     override val onlyTextFiles = "Texto a PDF admite archivos de texto y Markdown."
     override fun textToPdfNote(count: Int) = if (count == 1) "Maquetado como PDF." else "$count PDF listos."
+    // Repair.
+    override val repairTitle = "Reparar"
+    override val repairSummary = "Reconstruye un PDF dañado para que otras apps lo abran"
+    override val repairHint =
+        "Para un archivo que otras apps no abren, o abren con páginas que faltan. AnonPDF lo lee hasta donde puede, corrige lo que encuentra y lo vuelve a escribir entero con un índice nuevo. El original no cambia."
+    override fun repairNote(pages: Int, fixed: Int) =
+        "Reconstruido: ${pages(pages)}. " + if (fixed == 0) "El índice es nuevo; no hacía falta corregir nada más." else if (fixed == 1) "Se corrigió 1 problema más." else "Se corrigieron $fixed problemas más."
+    override val repairTooDamaged = "Este archivo está demasiado dañado para leerlo."
+    override val repairNoPages = "No se pudo recuperar ninguna página de este archivo."
     override val layoutTitle = "Diseño de impresión"
     override val layoutSummary = "Varias páginas por hoja, un folleto plegado o un póster en varias hojas"
     override val layoutKind = "Diseño"

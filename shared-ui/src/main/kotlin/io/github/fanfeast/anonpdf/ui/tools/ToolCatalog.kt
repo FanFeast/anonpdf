@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.FilterNone
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Healing
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
@@ -36,6 +37,7 @@ enum class ToolId {
     RECIPE,
     SPLIT,
     EXTRACT,
+    REPAIR,
     COMPRESS,
     PDF_TO_IMAGES,
     IMAGES_TO_PDF,
@@ -142,6 +144,15 @@ object ToolCatalog {
             titleText = { S.extractTitle },
             summaryText = { S.extractSummary },
             icon = Icons.Filled.FilterNone,
+            group = ToolGroup.FILES,
+            input = ToolInput.SINGLE_PDF,
+            output = ToolOutput.PDF,
+        ),
+        ToolSpec(
+            id = ToolId.REPAIR,
+            titleText = { S.repairTitle },
+            summaryText = { S.repairSummary },
+            icon = Icons.Filled.Healing,
             group = ToolGroup.FILES,
             input = ToolInput.SINGLE_PDF,
             output = ToolOutput.PDF,
