@@ -39,6 +39,10 @@
 |---|---|---|
 | ![涂黑](../screenshots/editor-redact.png) | ![页眉页脚](../screenshots/editor-header-footer.png) | ![比较](../screenshots/compare.png) |
 
+| 创建表单字段 | 将步骤保存为配方 | 识别扫描文字（OCR） |
+|---|---|---|
+| ![字段](../screenshots/editor-field.png) | ![配方](../screenshots/recipes.png) | ![OCR](../screenshots/ocr.png) |
+
 - **所有工具都在这里**，分为六组：*页面*、*内容*、*标记*、*扫描件*、*整个文件*、*转换与加密*。轻点组名即可直接跳转，也可以滑动切换。处理整个文件的工具拿到的是已应用你待保存修改的文档。
 - **查找并涂黑**：输入词语，或选择电子邮件地址、电话号码或长数字；每处匹配都会被涂黑并从文件中删除，而不只是遮住。扫描图片中的文字无法查找，工具会说明这一点。
 - **填写 PDF 表单**：文本框、复选框、单选按钮和下拉列表，输入时即可预览，保存时还可以把填写内容锁定到页面上。
@@ -106,7 +110,7 @@ apkanalyzer manifest permissions app-release.apk
 
 ## 系统要求
 
-- Android 12 或更高版本；安装后约 15 MB
+- Android 12 或更高版本；安装后约 30 MB
 - 桌面版需要 Linux x86-64 或 64 位 Windows
 
 ## 构建、测试与架构

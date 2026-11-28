@@ -49,6 +49,10 @@ gravado até você salvar, e o original nunca é modificado.
 |---|---|---|
 | ![Tarjar](../screenshots/editor-redact.png) | ![Cabeçalhos](../screenshots/editor-header-footer.png) | ![Comparar](../screenshots/compare.png) |
 
+| Criar um campo de formulário | Salvar os passos como receita | Reconhecer texto (OCR) |
+|---|---|---|
+| ![Campo](../screenshots/editor-field.png) | ![Receita](../screenshots/recipes.png) | ![OCR](../screenshots/ocr.png) |
+
 - **Todas as ferramentas ficam aqui**, em seis grupos: *Páginas*, *Conteúdo*,
   *Carimbos*, *Digitalizações*, *Arquivo inteiro* e *Converter e proteger*. Toque
   no nome de um grupo para ir direto a ele, ou deslize. As de arquivo inteiro
@@ -148,7 +152,7 @@ chinês simplificado, conforme o idioma do dispositivo.
 
 ## Requisitos
 
-- Android 12 ou mais recente; cerca de 15 MB instalado
+- Android 12 ou mais recente; cerca de 30 MB instalado
 - Linux x86-64 ou Windows de 64 bits para a versão de computador
 
 ## Compilação, testes e arquitetura

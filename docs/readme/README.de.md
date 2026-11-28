@@ -50,6 +50,10 @@ bleibt unverändert.
 |---|---|---|
 | ![Schwärzen](../screenshots/editor-redact.png) | ![Kopf- und Fußzeile](../screenshots/editor-header-footer.png) | ![Vergleichen](../screenshots/compare.png) |
 
+| Formularfeld anlegen | Schritte als Rezept speichern | Text in Scans erkennen (OCR) |
+|---|---|---|
+| ![Feld](../screenshots/editor-field.png) | ![Rezept](../screenshots/recipes.png) | ![OCR](../screenshots/ocr.png) |
+
 - **Alle Werkzeuge an einem Ort**, in sechs Gruppen: *Seiten*, *Inhalt*,
   *Stempel*, *Scans*, *Ganze Datei* und *Umwandeln & sperren*. Tippe auf den
   Namen einer Gruppe, um dorthin zu springen, oder wische. Die Werkzeuge für
@@ -154,7 +158,7 @@ Portugiesisch, Russisch und vereinfachtes Chinesisch, je nach Gerätesprache.
 
 ## Voraussetzungen
 
-- Android 12 oder neuer; etwa 15 MB installiert
+- Android 12 oder neuer; etwa 30 MB installiert
 - Linux x86-64 oder 64-Bit-Windows für die Desktop-Version
 
 ## Bauen, Tests und Architektur

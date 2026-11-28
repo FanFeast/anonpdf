@@ -49,6 +49,10 @@ Nada toca el disco hasta que guardas, y el original nunca se modifica.
 |---|---|---|
 | ![Tachar](../screenshots/editor-redact.png) | ![Encabezados](../screenshots/editor-header-footer.png) | ![Comparar](../screenshots/compare.png) |
 
+| Crear un campo de formulario | Guardar los pasos como receta | Reconocer texto (OCR) |
+|---|---|---|
+| ![Campo](../screenshots/editor-field.png) | ![Receta](../screenshots/recipes.png) | ![OCR](../screenshots/ocr.png) |
+
 - **Todas las herramientas están aquí**, en seis grupos: *Páginas*,
   *Contenido*, *Sellos*, *Escaneos*, *Todo el archivo* y *Convertir y proteger*.
   Toca el nombre de un grupo para ir a él, o desliza. Las de archivo completo
@@ -152,7 +156,7 @@ chino simplificado, según el idioma del dispositivo.
 
 ## Requisitos
 
-- Android 12 o posterior; unos 15 MB instalada
+- Android 12 o posterior; unos 30 MB instalada
 - Linux x86-64 o Windows de 64 bits para la versión de escritorio
 
 ## Compilar, pruebas y arquitectura

@@ -50,6 +50,10 @@ n'est jamais modifié.
 |---|---|---|
 | ![Caviarder](../screenshots/editor-redact.png) | ![En-tête et pied](../screenshots/editor-header-footer.png) | ![Comparer](../screenshots/compare.png) |
 
+| Créer un champ de formulaire | Enregistrer les étapes en recette | Reconnaître le texte (OCR) |
+|---|---|---|
+| ![Champ](../screenshots/editor-field.png) | ![Recette](../screenshots/recipes.png) | ![OCR](../screenshots/ocr.png) |
+
 - **Tous les outils sont ici**, en six groupes : *Pages*, *Contenu*,
   *Tampons*, *Scans*, *Fichier entier* et *Convertir et protéger*. Touchez le
   nom d'un groupe pour y aller, ou balayez. Les outils de fichier entier
@@ -155,7 +159,7 @@ russe et chinois simplifié, selon la langue de l'appareil.
 
 ## Configuration requise
 
-- Android 12 ou plus récent ; environ 15 Mo une fois installée
+- Android 12 ou plus récent ; environ 30 Mo une fois installée
 - Linux x86-64 ou Windows 64 bits pour la version de bureau
 
 ## Compilation, tests et architecture

@@ -57,6 +57,10 @@ end. Nothing touches disk until you save, and the original is never modified.
 |---|---|---|
 | ![Redact](docs/screenshots/editor-redact.png) | ![Header and footer](docs/screenshots/editor-header-footer.png) | ![Compare](docs/screenshots/compare.png) |
 
+| Draw a form field | Save the steps as a recipe | Read scanned text (OCR) |
+|---|---|---|
+| ![Field](docs/screenshots/editor-field.png) | ![Recipe](docs/screenshots/recipes.png) | ![OCR](docs/screenshots/ocr.png) |
+
 Rotate, crop, resize, delete, restore, reverse, duplicate, add blank pages,
 add text, white-out, redact, highlights, drawings, form fields, a watermark,
 page numbers, page labels, headers and footers, straighten and greyscale — each
@@ -259,7 +263,7 @@ Being honest about the edges rather than shipping something that half-works:
 ## Requirements
 
 - Android 12 (API 31) or newer
-- About 15 MB installed
+- About 30 MB installed, most of it the OCR engine, plus any language packs you add
 
 ## Building
 
@@ -279,9 +283,9 @@ sdk.dir=/path/to/Android/Sdk
 ### Tests
 
 ```bash
-./gradlew testDebugUnitTest          # 70 JVM tests: page ranges, edit-plan folding, render cap, UI logic
-./gradlew connectedDebugAndroidTest  # 141 device tests; needs a device or emulator
-./gradlew :desktop-engine:test       # the engine on desktop: 165 tests, no device needed
+./gradlew testDebugUnitTest          # 83 JVM tests: page ranges, edit-plan folding, render cap, UI logic
+./gradlew connectedDebugAndroidTest  # 173 device tests; needs a device or emulator
+./gradlew :desktop-engine:test       # the engine on desktop: 212 tests, no device needed
 ./gradlew :desktop:test              # the desktop app, driven end to end
 ./gradlew :desktop:run               # run the desktop app
 ```
