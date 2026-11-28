@@ -365,6 +365,15 @@ internal object StringsRu : Strings() {
     override val textTooLarge = "Этот текстовый файл слишком велик для вёрстки (больше 8 МБ)."
     override val onlyTextFiles = "«Текст в PDF» принимает текстовые и Markdown-файлы."
     override fun textToPdfNote(count: Int) = if (count == 1) "Свёрстано в PDF." else "Готово PDF: $count."
+    // Repair.
+    override val repairTitle = "Починить"
+    override val repairSummary = "Пересобрать повреждённый PDF, чтобы другие приложения его открывали"
+    override val repairHint =
+        "Для файла, который другие приложения не открывают или открывают без части страниц. AnonPDF читает его, насколько может, исправляет найденное и записывает целиком с новым указателем. Исходный файл не меняется."
+    override fun repairNote(pages: Int, fixed: Int) =
+        "Пересобрано: ${pages(pages)}. " + if (fixed == 0) "Указатель новый; больше ничего исправлять не пришлось." else "Исправлено других проблем: $fixed."
+    override val repairTooDamaged = "Файл слишком повреждён, чтобы его прочитать."
+    override val repairNoPages = "Из этого файла не удалось восстановить ни одной страницы."
     override val layoutTitle = "Макет печати"
     override val layoutSummary = "Несколько страниц на листе, складная брошюра или плакат на нескольких листах"
     override val layoutKind = "Макет"

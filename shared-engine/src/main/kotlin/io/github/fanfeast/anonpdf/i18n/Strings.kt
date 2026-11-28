@@ -392,6 +392,15 @@ open class Strings {
     open val onlyTextFiles = "Text to PDF takes text and Markdown files."
     open fun textToPdfNote(count: Int) = if (count == 1) "Laid out as a PDF." else "$count PDFs ready."
     // Print layouts.
+    // Repair.
+    open val repairTitle = "Repair"
+    open val repairSummary = "Rebuild a damaged PDF so other apps open it again"
+    open val repairHint =
+        "For a file that other apps refuse to open, or open with pages missing. AnonPDF reads it as far as it can, puts right what it finds, and writes it out whole with a fresh index. The original isn't changed."
+    open fun repairNote(pages: Int, fixed: Int) =
+        "Rebuilt ${pages(pages)}. " + if (fixed == 0) "The index is new; nothing else needed fixing." else if (fixed == 1) "1 other problem put right." else "$fixed other problems put right."
+    open val repairTooDamaged = "This file is too damaged to read."
+    open val repairNoPages = "No pages could be recovered from this file."
     open val layoutTitle = "Print layout"
     open val layoutSummary = "Several pages to a sheet, a folded booklet, or a poster across sheets"
     open val layoutKind = "Layout"

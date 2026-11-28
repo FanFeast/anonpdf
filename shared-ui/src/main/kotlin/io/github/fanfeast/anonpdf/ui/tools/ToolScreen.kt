@@ -679,6 +679,11 @@ private fun ToolOptions(spec: ToolSpec, options: ToolOptionsState, pageCount: In
             )
         }
 
+        ToolId.REPAIR -> Text(
+            S.repairHint,
+            style = MaterialTheme.typography.bodyMedium,
+        )
+
         ToolId.UNLOCK -> Text(
             S.unlockHint,
             style = MaterialTheme.typography.bodyMedium,
