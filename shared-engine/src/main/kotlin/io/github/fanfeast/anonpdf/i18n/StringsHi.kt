@@ -425,6 +425,7 @@ internal object StringsHi : Strings() {
     override val recipeWhiteout = "ढकने वाला बॉक्स"
     override val recipeDrawing = "ड्रॉइंग"
     override val notARecipe = "यह फ़ाइल AnonPDF की रेसिपी नहीं है।"
+    override fun recipeField(name: String) = "फ़ील्ड ${quoted(name)}"
     override val recipeFromNewerVersion = "यह रेसिपी AnonPDF के नए वर्शन से बनी है। इसे इस्तेमाल करने के लिए ऐप अपडेट करें।"
     override val recipeUntitled = "बिना नाम की रेसिपी"
     override val recipeToolTitle = "रेसिपी चलाएँ"

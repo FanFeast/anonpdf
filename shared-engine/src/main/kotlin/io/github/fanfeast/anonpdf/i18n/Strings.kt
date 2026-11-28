@@ -473,6 +473,7 @@ open class Strings {
     open val recipeWhiteout = "a cover-up box"
     open val recipeDrawing = "a drawing"
     open val notARecipe = "That file isn't an AnonPDF recipe."
+    open fun recipeField(name: String) = "the field ${quoted(name)}"
     open val recipeFromNewerVersion = "That recipe was made by a newer AnonPDF. Update the app to use it."
     open val recipeUntitled = "Untitled recipe"
     open val recipeToolTitle = "Run a recipe"

@@ -459,6 +459,7 @@ internal object StringsRu : Strings() {
     override val recipeWhiteout = "закрывающую рамку"
     override val recipeDrawing = "рисунок"
     override val notARecipe = "Этот файл — не рецепт AnonPDF."
+    override fun recipeField(name: String) = "поле ${quoted(name)}"
     override val recipeFromNewerVersion = "Этот рецепт создан более новой версией AnonPDF. Обновите приложение, чтобы им воспользоваться."
     override val recipeUntitled = "Рецепт без названия"
     override val recipeToolTitle = "Применить рецепт"

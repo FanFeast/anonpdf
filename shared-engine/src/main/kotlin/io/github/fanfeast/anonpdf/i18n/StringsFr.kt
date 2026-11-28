@@ -443,6 +443,7 @@ internal object StringsFr : Strings() {
     override val recipeWhiteout = "un cadre de masquage"
     override val recipeDrawing = "un dessin"
     override val notARecipe = "Ce fichier n'est pas une recette AnonPDF."
+    override fun recipeField(name: String) = "le champ ${quoted(name)}"
     override val recipeFromNewerVersion = "Cette recette vient d'une version plus récente d'AnonPDF. Mettez l'appli à jour pour l'utiliser."
     override val recipeUntitled = "Recette sans nom"
     override val recipeToolTitle = "Appliquer une recette"

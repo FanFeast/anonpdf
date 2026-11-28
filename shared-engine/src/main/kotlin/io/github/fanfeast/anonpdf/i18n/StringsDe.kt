@@ -438,6 +438,7 @@ internal object StringsDe : Strings() {
     override val recipeWhiteout = "Abdeckkasten"
     override val recipeDrawing = "Zeichnung"
     override val notARecipe = "Diese Datei ist kein AnonPDF-Rezept."
+    override fun recipeField(name: String) = "Feld ${quoted(name)}"
     override val recipeFromNewerVersion = "Dieses Rezept stammt aus einer neueren AnonPDF-Version. Aktualisiere die App, um es zu nutzen."
     override val recipeUntitled = "Rezept ohne Namen"
     override val recipeToolTitle = "Rezept ausführen"

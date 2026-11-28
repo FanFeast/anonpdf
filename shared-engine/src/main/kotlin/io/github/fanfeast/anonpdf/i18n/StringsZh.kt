@@ -408,6 +408,7 @@ internal object StringsZh : Strings() {
     override val recipeWhiteout = "遮盖框"
     override val recipeDrawing = "绘图"
     override val notARecipe = "该文件不是 AnonPDF 配方。"
+    override fun recipeField(name: String) = "字段${quoted(name)}"
     override val recipeFromNewerVersion = "该配方由更新版本的 AnonPDF 制作。请更新应用后使用。"
     override val recipeUntitled = "未命名配方"
     override val recipeToolTitle = "运行配方"
