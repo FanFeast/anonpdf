@@ -28,14 +28,20 @@ the feature graphic, made by `generate_store_graphics.py`.
     • Bookmarks: add, rename, reorder and nest the table of contents
     • Clean up: remove or burn in comments, and find and delete blank pages
     • Scans: straighten crooked pages, turn them grey, duplicate a page, add a blank one
+    • Forms: fill them in, or draw new text boxes and checkboxes onto a page
+    • Page labels, and the title, author and attached files of the document
     • Every change can be undone until you save, and your original file is never modified
+    • Save the steps as a recipe, then run it again on any number of files
 
     WHOLE-FILE TOOLS
-    • Merge, split, and extract pages
+    • Merge, split, and extract pages, or mix two PDFs page by page to put a two-sided scan in order
     • Compare two versions: removed words in red, added words in green, side by side
+    • Recognise text (OCR) in scanned pages, so they can be searched, copied and redacted. Read on your phone; you add the languages you need
     • Compress: re-encode images only, or flatten pages for the smallest file
-    • PDF to JPG or PNG, and pictures to PDF
-    • Extract text to a .txt file
+    • PDF to JPG or PNG; pictures (including TIFF, WebP and HEIC), text and Markdown files to PDF
+    • Extract the text as plain text, Markdown or JSON, tables as CSV, and take out a PDF's pictures and attachments
+    • Print layout: several pages to a sheet, a booklet to fold, or a poster across sheets
+    • Repair a damaged PDF that other apps refuse to open
     • Protect with an AES-256 password, or remove a password you know
     • Sign: draw your signature and place it on a page
 
@@ -52,7 +58,7 @@ the feature graphic, made by `generate_store_graphics.py`.
 
     AnonPDF is open source. Read the code, or check every claim above, at github.com/FanFeast/anonpdf
 
-    Not included, on purpose: Word and Office conversion, OCR, cloud sync. Each would need either a server or a converter that does a poor job. "Sign" places a picture of your signature; it is not a cryptographic certificate.
+    Not included, on purpose: Word and Office conversion and cloud sync. Each would need either a server or a converter that does a poor job. OCR needs a 64-bit phone. "Sign" places a picture of your signature; it is not a cryptographic certificate.
 
 **Graphics**
 

@@ -57,10 +57,15 @@ end. Nothing touches disk until you save, and the original is never modified.
 |---|---|---|
 | ![Redact](docs/screenshots/editor-redact.png) | ![Header and footer](docs/screenshots/editor-header-footer.png) | ![Compare](docs/screenshots/compare.png) |
 
+| Draw a form field | Save the steps as a recipe | Read scanned text (OCR) |
+|---|---|---|
+| ![Field](docs/screenshots/editor-field.png) | ![Recipe](docs/screenshots/recipes.png) | ![OCR](docs/screenshots/ocr.png) |
+
 Rotate, crop, resize, delete, restore, reverse, duplicate, add blank pages,
-add text, white-out, redact, highlights, drawings, a watermark, page numbers,
-headers and footers, straighten and greyscale — each applied to **this page**,
-a **selection**, or **all pages**. Undo and redo the whole history.
+add text, white-out, redact, highlights, drawings, form fields, a watermark,
+page numbers, page labels, headers and footers, straighten and greyscale — each
+applied to **this page**, a **selection**, or **all pages**. Undo and redo the
+whole history, and save the steps as a **recipe** to run again on other files.
 
 - **Every tool lives here**, in six groups: *Pages*, *Content*, *Stamps*,
   *Scans*, *Whole file*, *Convert & lock*. Tap a group's name to jump to it, or
@@ -120,7 +125,8 @@ What you can rely on:
   server, no telemetry endpoint, no crash reporter, no ad network. The test suite
   asserts that opening a socket *and* resolving a hostname both actually fail.
 - **No analytics or advertising dependencies.** The whole list is in
-  `gradle/libs.versions.toml`: AndroidX, Kotlin, and PdfBox-Android.
+  `gradle/libs.versions.toml`: AndroidX, Kotlin, PdfBox-Android, and Tesseract
+  with Leptonica (through JavaCPP) for reading scanned text.
 - **`allowBackup=false`** plus explicit backup exclusion rules, so documents
   cannot leave via cloud backup or device transfer either.
 - **A test that fails the build** if any permission other than the one above
@@ -140,6 +146,8 @@ apkanalyzer manifest permissions app-release.apk
 | Names + URIs of up to 20 recent files | App-private storage, excluded from backup | Settings → Clear recent files, or switch off "Remember recent files" |
 | Working copies of the file being edited | App cache | Settings → Delete temporary working files; also cleared on every launch |
 | Three display preferences | App-private storage | Uninstall |
+| Recipes you saved | App-private storage | Delete them in the Recipes dialog |
+| OCR language packs you added | App-private storage | Remove them in *Recognise text* |
 
 That is the complete list. No identifier of any kind, no first-run ID, no
 advertising ID.
@@ -165,6 +173,8 @@ advertising ID.
 - Merge other PDFs in at any position, then edit their pages like any other
 - Fill in PDF forms: text boxes, checkboxes, radio buttons and dropdowns, previewed
   as you type, with an option to lock the answers into the page when you save
+- Make forms: draw a text box, a box for longer text or a checkbox onto a page,
+  and it is a real field any PDF app can fill in
 - Add text; remove content with a white-out block (the page is flattened, so it is really gone); highlight; draw freehand
 - Find and redact: type words, or pick email addresses, phone numbers or long
   numbers, and every match is blacked out and removed from the file, not just
@@ -175,24 +185,45 @@ advertising ID.
   zero-padded Bates number, the page count and the date
 - Bookmarks: see the table of contents, add one for the page you are on, rename,
   reorder and nest them
+- Page labels: what a reader shows as the page number, such as i, ii, iii for
+  the front matter and then 1, 2, 3
+- Properties: title, author, subject and keywords; attach files to the PDF, or
+  remove the ones it carries
 - Clean up: keep, burn in or remove comments and markups, and find and delete
   blank pages
 - For scans: straighten a crooked page by hand or automatically, turn pages
   grey, duplicate a page, add a blank one
 - Applied per page, to a selection, or to everything
+- Recipes: save the steps of an edit under a name, then run them on the open
+  file (undoable) or on a whole batch of files with *Run a recipe*. A recipe is
+  a small file you can export and share.
 
 **Whole-file jobs**
 - Merge several PDFs into one
+- Mix pages: interleave PDFs page by page, which puts a two-sided scan from a
+  one-sided scanner back in order
 - Compare two versions: a report with each page beside its counterpart, removed
   words marked red and added words green
 - Split into multiple files by page range, or every N pages
 - Extract chosen pages into a new document
+- Repair: a damaged PDF that other apps refuse to open is read as far as it can
+  be, put right, and written out whole with a fresh index
 - Compress — two modes: re-encode images only (text stays selectable), or
   flatten pages to images for the smallest file. The UI says which trade-off you
   are making.
 - PDF → JPG or PNG at a chosen resolution
-- Images → PDF, honouring EXIF rotation, with A4 / Letter / fit-image sizing
-- Extract text to a `.txt` file
+- Images → PDF, honouring EXIF rotation, with A4 / Letter / fit-image sizing;
+  JPEG, PNG, WebP, multi-page TIFF and JPEG 2000 (and HEIC on Android)
+- Text → PDF: a plain text or Markdown file laid out as a document, with
+  headings, lists and code
+- Extract text as plain text, as Markdown with headings and tables, as JSON with
+  each line's position, or each table as a CSV file
+- Take out the original images a PDF contains, or the files attached to it
+- Print layout: 2, 4, 6 or 9 pages to a sheet, a booklet to fold, or a page
+  enlarged into a poster across several sheets
+- Recognise text (OCR): a scanned PDF comes back searchable, selectable and
+  redactable, read on your device by Tesseract. Languages are packs you add
+  yourself — see [docs/ocr](docs/ocr/README.md).
 - Protect with AES-256 password, or remove a password you know
 - Sign: draw your signature and place it on a page
 
@@ -215,9 +246,6 @@ Being honest about the edges rather than shipping something that half-works:
 
 - **Word / Excel / PowerPoint conversion.** Doing it properly needs a full
   office-document engine. A bad converter is worse than no converter.
-- **OCR.** Reading text out of scanned images needs a model, which means either a
-  large bundled download or a server. Scanned pages are detected and the app
-  says they contain no extractable text rather than silently returning nothing.
 - **Cloud sync, accounts, sharing links.** The entire point is that nothing leaves.
 - **XFA forms.** Some government forms are built in XFA, a format only Adobe's
   own apps fill in. The editor says so when it meets one, rather than showing an
@@ -225,11 +253,17 @@ Being honest about the edges rather than shipping something that half-works:
 - **Cryptographic digital signatures.** "Sign PDF" places an image of your
   signature on the page. It is ink on paper, not a certificate, and the app says
   so on screen.
+- **Bundled OCR languages.** Each language is a model of several megabytes, so
+  none ships inside the app. You add the ones you need from the release page or
+  from Tesseract's own repository; the app cannot download them, by design.
+- **OCR on 32-bit-only phones.** The Tesseract build used here exists for 64-bit
+  devices only. Everything else works on those phones; *Recognise text* says it
+  is not available.
 
 ## Requirements
 
 - Android 12 (API 31) or newer
-- About 15 MB installed
+- About 30 MB installed, most of it the OCR engine, plus any language packs you add
 
 ## Building
 
@@ -249,9 +283,9 @@ sdk.dir=/path/to/Android/Sdk
 ### Tests
 
 ```bash
-./gradlew testDebugUnitTest          # 70 JVM tests: page ranges, edit-plan folding, render cap, UI logic
-./gradlew connectedDebugAndroidTest  # 141 device tests; needs a device or emulator
-./gradlew :desktop-engine:test       # the engine on desktop: 165 tests, no device needed
+./gradlew testDebugUnitTest          # 83 JVM tests: page ranges, edit-plan folding, render cap, UI logic
+./gradlew connectedDebugAndroidTest  # 173 device tests; needs a device or emulator
+./gradlew :desktop-engine:test       # the engine on desktop: 212 tests, no device needed
 ./gradlew :desktop:test              # the desktop app, driven end to end
 ./gradlew :desktop:run               # run the desktop app
 ```

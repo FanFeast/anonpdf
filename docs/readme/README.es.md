@@ -49,6 +49,10 @@ Nada toca el disco hasta que guardas, y el original nunca se modifica.
 |---|---|---|
 | ![Tachar](../screenshots/editor-redact.png) | ![Encabezados](../screenshots/editor-header-footer.png) | ![Comparar](../screenshots/compare.png) |
 
+| Crear un campo de formulario | Guardar los pasos como receta | Reconocer texto (OCR) |
+|---|---|---|
+| ![Campo](../screenshots/editor-field.png) | ![Receta](../screenshots/recipes.png) | ![OCR](../screenshots/ocr.png) |
+
 - **Todas las herramientas están aquí**, en seis grupos: *Páginas*,
   *Contenido*, *Sellos*, *Escaneos*, *Todo el archivo* y *Convertir y proteger*.
   Toca el nombre de un grupo para ir a él, o desliza. Las de archivo completo
@@ -126,10 +130,12 @@ formularios, texto, corrector, tachado, resaltado, dibujo, marca de agua,
 números de página, encabezados y pies con números Bates, marcadores, quitar o
 fijar comentarios, buscar páginas en blanco, enderezar escaneos, escala de
 grises, duplicar páginas y añadir páginas en blanco.
+Además: crear campos de formulario (texto, texto largo, casilla), etiquetas de página (i, ii, iii y luego 1, 2, 3), título, autor y adjuntos. Los pasos se pueden guardar como receta y aplicar a cualquier número de archivos.
 
 **Archivos completos:** unir, comparar dos versiones (palabras quitadas en rojo, nuevas en verde), dividir, extraer páginas, comprimir, PDF a JPG/PNG,
 imágenes a PDF, extraer texto, proteger con AES-256 o quitar una contraseña, y
 firmar.
+Además: intercalar PDF página a página (para escaneos a dos caras), reconocer texto en escaneos (OCR, en el dispositivo, con paquetes de idioma que añades tú), extraer el texto como Markdown o JSON y las tablas como CSV, sacar imágenes y adjuntos, TIFF, WebP, JPEG 2000, texto y Markdown a PDF, diseño de impresión (varias páginas por hoja, folleto, póster) y reparar PDF dañados.
 
 **Al guardar:** opcionalmente, quitar la información oculta del PDF (autor, app
 con la que se creó, fechas, metadatos XMP, archivos adjuntos, scripts y nombres
@@ -142,7 +148,7 @@ chino simplificado, según el idioma del dispositivo.
 
 - **Conversión a Word, Excel o PowerPoint.** Hacerla bien exige un motor ofimático
   completo.
-- **OCR.** Leer texto de imágenes escaneadas necesita un modelo grande o un servidor.
+- **Idiomas de OCR incluidos.** Cada idioma es un modelo de varios MB; añades los que necesites. El OCR requiere un dispositivo de 64 bits.
 - **Sincronización, cuentas, enlaces para compartir.** La idea es que nada salga.
 - **Formularios XFA**, un formato que solo rellenan las apps de Adobe.
 - **Firmas digitales criptográficas.** «Firmar PDF» coloca una imagen de tu firma:
@@ -150,7 +156,7 @@ chino simplificado, según el idioma del dispositivo.
 
 ## Requisitos
 
-- Android 12 o posterior; unos 15 MB instalada
+- Android 12 o posterior; unos 30 MB instalada
 - Linux x86-64 o Windows de 64 bits para la versión de escritorio
 
 ## Compilar, pruebas y arquitectura

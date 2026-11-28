@@ -24,6 +24,10 @@ description: |
   - Compare two versions: removed words in red, added in green
   - Turn pages into pictures, or pictures into a PDF
   - Pull out the text, sign a page, add or remove a password
+  - Recognise text in scans (OCR), with the languages you add
+  - Make form fields, page labels, booklets and posters
+  - Save your steps as a recipe and run it on a batch of files
+  - Repair a damaged PDF other apps won't open
 
   Every change can be undone until you save. Files you open are copied into a
   private scratch folder that is deleted when the app closes.

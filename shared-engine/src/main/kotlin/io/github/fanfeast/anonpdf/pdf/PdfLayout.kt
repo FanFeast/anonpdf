@@ -208,10 +208,17 @@ object PdfLayout {
         return if (landscape) PDRectangle(long, short) else PDRectangle(short, long)
     }
 
-    /** How many sheets [layout] makes of [pages] pages, to say before it's run. */
+    /** How many pages the printout of [pages] pages has under [layout]: for a booklet, the sides of its sheets. */
     fun sheets(layout: PrintLayout, pages: Int): Int = when (layout) {
         is PrintLayout.PerSheet -> ceil(pages / layout.pages.toDouble()).toInt()
         PrintLayout.Booklet -> (pages + 3) / 4 * 2
         is PrintLayout.Poster -> pages * layout.across * layout.down
+    }
+
+    /** The paper [layout] takes for [pages] pages, as the user counts it, to say before it's run. */
+    fun paperNote(layout: PrintLayout, pages: Int): String {
+        val printed = sheets(layout, pages)
+        // A booklet sheet carries two of the printed pages, one on each side.
+        return if (layout == PrintLayout.Booklet) S.layoutBothSides(printed / 2) else S.layoutSheets(printed)
     }
 }
