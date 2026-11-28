@@ -527,7 +527,7 @@ class DesktopAppTest {
         waitUntil(timeoutMillis = TIMEOUT_MS) { onAllNodes(hasText("Booklet")).fetchSemanticsNodes().isNotEmpty() }
         onNodeWithText("Booklet").performClick()
         // Three pages fill one sheet, printed on both sides.
-        onNodeWithText("2 sheets to print.").assertExists()
+        onNodeWithText("1 sheet, printed on both sides.").assertExists()
         onNode(hasText("Print layout") and isButton and isEnabled()).performScrollTo().performClick()
         waitUntil(timeoutMillis = TIMEOUT_MS) { onAllNodes(hasText("Done")).fetchSemanticsNodes().isNotEmpty() }
         val printed = File(scratch, "out").listFiles { file -> file.name.contains("-print") }!!.single()

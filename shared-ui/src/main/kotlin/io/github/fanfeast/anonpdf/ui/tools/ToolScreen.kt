@@ -607,7 +607,7 @@ private fun ToolOptions(spec: ToolSpec, options: ToolOptionsState, pageCount: In
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                S.layoutSheets(PdfLayout.sheets(options.printLayout, pageCount)),
+                PdfLayout.paperNote(options.printLayout, pageCount),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

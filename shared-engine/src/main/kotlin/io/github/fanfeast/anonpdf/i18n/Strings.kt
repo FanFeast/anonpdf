@@ -413,6 +413,7 @@ open class Strings {
         "Print on both sides, flipping on the short edge, then fold the stack in half: the pages read in order. Blank pages fill out the last sheet."
     open val layoutPosterHint = "Each page is enlarged across the sheets, to trim at the margins and join."
     open fun layoutSheets(sheets: Int) = if (sheets == 1) "1 sheet to print." else "$sheets sheets to print."
+    open fun layoutBothSides(sheets: Int) = if (sheets == 1) "1 sheet, printed on both sides." else "$sheets sheets, printed on both sides."
     // Mix pages.
     open val mixTitle = "Mix pages"
     open val mixSummary = "Interleave PDFs page by page, as for a two-sided scan"
@@ -472,8 +473,8 @@ open class Strings {
     open val recipeHighlight = "a highlight"
     open val recipeWhiteout = "a cover-up box"
     open val recipeDrawing = "a drawing"
-    open val notARecipe = "That file isn't an AnonPDF recipe."
     open fun recipeField(name: String) = "the field ${quoted(name)}"
+    open val notARecipe = "That file isn't an AnonPDF recipe."
     open val recipeFromNewerVersion = "That recipe was made by a newer AnonPDF. Update the app to use it."
     open val recipeUntitled = "Untitled recipe"
     open val recipeToolTitle = "Run a recipe"

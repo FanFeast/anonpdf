@@ -367,7 +367,7 @@ class ToolRunner(private val store: DocumentStore, private val ocrPacks: OcrPack
         return ToolResult.One(
             file = output,
             suggestedName = "$stem-print.pdf",
-            note = S.layoutSheets(PdfLayout.sheets(options.printLayout, doc.pageCount)),
+            note = PdfLayout.paperNote(options.printLayout, doc.pageCount),
         )
     }
 
