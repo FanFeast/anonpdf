@@ -639,14 +639,15 @@ object PdfEditor {
                 document, page, marks.filterNot { it is FieldMark }, workDir,
                 droppedAnnotations = mutableSetOf(),
             )
+            document.addPage(page)
             // New fields burned in too, for the reason above: what is drawn is
-            // the field as a viewer shows it.
+            // the field as a viewer shows it. After the page is back in the
+            // document, since flattening only looks at the document's pages.
             val fields = marks.filterIsInstance<FieldMark>()
             if (fields.isNotEmpty()) {
                 PdfFields.add(document, page, fields)
                 runCatching { PdfForms.flatten(document) }
             }
-            document.addPage(page)
 
             stampWatermark(document, plan)
             // Tell the stamper where this page sits in the finished document so
